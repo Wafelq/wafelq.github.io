@@ -1,4 +1,11 @@
-[
+[ {
+    "slug": "daily_gierki",
+    "title": "Daily gierki - czyli codzienna dawka gówna",
+    "date": "2026-11-30",
+    "file": "articles/daily_gierki.html",
+    "image": "https://static.wikia.nocookie.net/polscy-youtuberzy-eleven/images/0/01/GrafIkona.jpg/revision/latest?cb=20250223175126&path-prefix=pl",
+    "imageAlt": "Logo kanału Graf"
+  },
   {
     "slug": "polishcore",
     "title": "POLISHCORE - Polska w odmętach umysłu",
