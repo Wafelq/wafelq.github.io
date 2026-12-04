@@ -6,17 +6,26 @@
 }
 
 :root {
+  --about-window-height: 52rem;
   color-scheme: light;
   font-family: Tahoma, Verdana, Arial, sans-serif;
   color: #26364b;
   background: #b9d8ed;
-  /* font-synthesis: none; */
   --xp-blue: #1676d2;
   --xp-deep-blue: #0758b5;
+  --xp-background-blue: #183956;
   --xp-green: #6cae27;
   --panel-border: #a8c9e3;
-  --yellow-text: #ffe682;
+  --yellow-text: #ffbb54;
   --avatar-img: url("img/avatars/x360_panda.png");
+  --windows-xp-gradient: linear-gradient(
+    180deg,
+    #5ca5f5 0%,
+    #267bd9 10%,
+    #0053e1 30%,
+    #026afe 90%,
+    #0043cf 100%
+  );
 }
 
 * {
@@ -24,15 +33,16 @@
 }
 
 body {
-  min-width: 320px;
+  min-width: 0;
   margin: 0;
   padding: 34px 20px;
-  background: radial-gradient(
+  background: url("img/kosmos.gif") repeat;
+  /* background: radial-gradient(
       ellipse at 15% 15%,
       rgba(255, 255, 255, 0.75),
       transparent 34%
     ),
-    linear-gradient(145deg, #d9efff, #a9d0eb 58%, #8ebde0);
+    linear-gradient(145deg, #d9efff, #a9d0eb 58%, #8ebde0); */
   background-attachment: fixed;
 }
 
@@ -45,15 +55,44 @@ a:focus-visible {
   outline-offset: 3px;
 }
 
+.desktop-layout {
+  display: grid;
+  grid-template-columns: minmax(230px, 280px) minmax(0, 1080px);
+  align-items: start;
+  gap: 22px;
+  width: min(1400px, 100%);
+  margin: 0 auto;
+}
+
 .site-window {
   width: min(1080px, 100%);
   margin: 0 auto;
   overflow: hidden;
-  border: 1px solid #426c9e;
+  /* border: 1px solid #426c9e; */
   border-radius: 10px 10px 3px 3px;
   background: #f6f9fc;
   box-shadow: 0 20px 55px rgba(26, 67, 106, 0.26),
     0 2px 4px rgba(25, 60, 93, 0.18);
+}
+
+.desktop-layout > .site-window {
+  width: 100%;
+  margin: 0;
+}
+
+.about-window {
+  display: flex;
+  flex-direction: column;
+  min-height: var(--about-window-height);
+}
+
+.about-content {
+  display: grid;
+  flex: 1;
+  align-content: start;
+  gap: 15px;
+  padding: 14px;
+  overflow: visible;
 }
 
 .window-titlebar {
@@ -66,14 +105,7 @@ a:focus-visible {
   font-size: 13px;
   font-weight: 700;
   text-shadow: 0 1px 1px rgba(0, 30, 94, 0.6);
-  background: linear-gradient(
-    180deg,
-    #5ca5f5 0%,
-    #267bd9 10%,
-    #0053e1 30%,
-    #026afe 90%,
-    #0043cf 100%
-  );
+  background: var(--windows-xp-gradient);
 }
 
 .window-icon {
@@ -124,7 +156,8 @@ a:focus-visible {
       rgba(15, 115, 186, 0.38) 72%,
       rgba(35, 120, 170, 0.12)
     ),
-    url("img/windows_xp_tapeta.jpg") center 46% / cover,
+    url("img/xp_bg_image.gif") center 90% / cover,
+    /* url("img/windows_xp_tapeta.jpg") center 46% / cover, */
     linear-gradient(130deg, #0b73c9, #6cbae8);
 }
 
@@ -215,7 +248,8 @@ a:focus-visible {
   align-items: stretch;
   min-height: 37px;
   color: #eff9ff;
-  background: #174c7d;
+  background: linear-gradient(#133875, #08204d 48%, #041638 50%, #0d2b61);
+  /* background: var(--xp-background-blue); */
 }
 
 .ticker-label {
@@ -292,8 +326,7 @@ a:focus-visible {
 
 .page-content {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 265px;
-  gap: 27px;
+  grid-template-columns: minmax(0, 1fr);
   padding: 30px;
   background: radial-gradient(
       ellipse at 70% 0,
@@ -355,7 +388,8 @@ a:focus-visible {
   display: flex;
   align-items: flex-start;
   gap: 18px;
-  padding: 18px 20px;
+  /* padding: 18px 20px; hell nah*/
+  padding: 12px 12px;
   border: 1px solid #c8dceb;
   border-radius: 5px;
   background: linear-gradient(135deg, #fff, #f9fcff);
@@ -395,6 +429,7 @@ a:focus-visible {
   color: #175b98;
   font-size: 20px;
   line-height: 1.35;
+  overflow-wrap: anywhere;
 }
 
 .article-card h2 a {
@@ -423,20 +458,15 @@ a:focus-visible {
 .read-more {
   display: inline-block;
   margin-top: 10px;
-  color: #1268a9;
+  color: #6e8295;
   font-size: 12px;
   font-weight: 700;
   text-decoration: none;
 }
 
 .read-more:hover {
+  color: #526b7f;
   text-decoration: underline;
-}
-
-.sidebar {
-  display: grid;
-  align-content: start;
-  gap: 15px;
 }
 
 .side-panel {
@@ -445,6 +475,29 @@ a:focus-visible {
   border-radius: 5px;
   background: linear-gradient(145deg, #edf7ff, #e1eff9);
   box-shadow: inset 0 1px white;
+}
+
+.about-panel {
+  margin-inline: 0px;
+  padding: 0;
+}
+
+.about-placeholder {
+  display: grid;
+  width: 100%;
+  min-height: 12rem;
+  place-items: center;
+  border-bottom: 1px solid #b7cfe2;
+  color: #526b7f;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-align: center;
+  background: url(img/header_background.png) right 90% / cover, linear-gradient(145deg, #dcecf8, #c8dceb);
+}
+
+.about-panel-content {
+  padding: 15px;
 }
 
 .side-panel h2 {
@@ -472,12 +525,29 @@ a:focus-visible {
   line-height: 1.65;
 }
 
+.about-profile {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 12px;
+}
+
+.about-profile h3 {
+  margin: 0;
+  color: #214e77;
+  font-size: 15px;
+}
+
+.about-profile p {
+  margin-top: 3px;
+}
+
 .avatar {
   display: grid;
-  float: left;
+  flex: 0 0 48px;
   width: 48px;
   height: 48px;
-  margin: 0 11px 5px 0;
+  margin: 0;
   place-items: center;
   border: 2px solid white;
   border-radius: 50%;
@@ -650,11 +720,9 @@ a:focus-visible {
   margin: 4px 20px 12px 0;
 }
 
-/* ===== CITATION JUST LIKE IN WIKIPEDIA AAAAAA ===== */
-
-/* BAZA */
+/* Article figure layout and download controls */
 .article-body .post-figure {
-  --w: 320px; /* domyślna szerokość */
+  --w: 320px;
   position: relative;
   width: min(42%, var(--w));
   margin: 4px 0 12px;
@@ -672,7 +740,7 @@ a:focus-visible {
   box-shadow: none;
 }
 
-/* POZYCJA */
+/* Alignment variants */
 .article-body .post-figure.left {
   float: left;
   margin-right: 20px;
@@ -687,7 +755,7 @@ a:focus-visible {
   margin: 16px auto;
 }
 
-/* ROZMIAR (opcjonalnie) */
+/* Optional sizing variants */
 .article-body .post-figure.small {
   --w: 220px;
 }
@@ -695,7 +763,7 @@ a:focus-visible {
   --w: 480px;
 }
 
-/* OPIS (opcjonalny, wystarczy go nie dodawać w HTML) */
+/* Optional caption */
 .article-body .post-figure figcaption {
   padding: 6px 2px 2px;
   color: #4e6577;
@@ -703,7 +771,6 @@ a:focus-visible {
   line-height: 1.5;
 }
 
-/* PRZYCISK POBIERANIA */
 .article-body .post-figure .download {
   position: absolute;
   top: 10px;
@@ -722,19 +789,15 @@ a:focus-visible {
 .article-body .post-figure .download:focus-visible {
   opacity: 1;
 }
-/* na telefonach nie ma hovera, więc przycisk jest widoczny cały czas */
 @media (hover: none) {
   .article-body .post-figure .download {
     opacity: 1;
   }
 }
 
-/* wymuszenie, żeby coś zaczęło się pod obrazkiem */
 .article-body .clear {
   clear: both;
 }
-
-/* ===== CITATION JUST LIKE IN WIKIPEDIA AAAAAA ===== */
 
 .article-body::after {
   display: block;
@@ -810,6 +873,11 @@ a:focus-visible {
   font-size: 14px;
 }
 
+.start-link {
+  color: white;
+  text-decoration: none;
+}
+
 .taskbar-time {
   padding: 5px 10px;
   border: 1px solid rgba(255, 255, 255, 0.23);
@@ -817,11 +885,10 @@ a:focus-visible {
   background: rgba(4, 54, 127, 0.32);
 }
 
-/* KATAKANA STUFF */
 .romaji {
-  white-space: nowrap;
   display: block;
   font-size: 85%;
+  white-space: nowrap;
 }
 
 .kana {
@@ -830,9 +897,9 @@ a:focus-visible {
 }
 
 td {
-  text-align: center;
   padding: 10px;
-  border: solid #26364b 1px;
+  border: 1px solid #26364b;
+  text-align: center;
 }
 
 table {
@@ -841,140 +908,138 @@ table {
 }
 
 
+/* Timeline */
+.timeline {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  color: white;
+}
 
-/* ===== TIMELINE ===== */
+.timeline::after {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 6px;
+  margin-left: -3px;
+  background-color: #26364b;
+  content: "";
+}
 
-    /* The actual timeline (the vertical ruler) */
-    .timeline {
-    position: relative;
-    max-width: 1200px;
-    margin: 0 auto;
-    color: white;
-    }
+.timeline_container {
+  position: relative;
+  width: 50%;
+  padding: 10px 40px;
+  background-color: inherit;
+}
 
-    /* The actual timeline (the vertical ruler) */
-    .timeline::after {
-    content: '';
-    position: absolute;
-    width: 6px;
-    background-color: #26364b ;
-    top: 0;
-    bottom: 0;
-    left: 50%;
-    margin-left: -3px;
-    }
+.timeline_container::after {
+  position: absolute;
+  top: 15px;
+  right: -17px;
+  z-index: 1;
+  width: 25px;
+  height: 25px;
+  border: 4px solid #FF9F55;
+  border-radius: 50%;
+  background-color: white;
+  content: "";
+}
 
-    /* Container around content */
-    .timeline_container {
-    padding: 10px 40px;
-    position: relative;
-    background-color: inherit;
-    width: 50%;
-    }
+.timeline .left {
+  left: 0;
+}
 
-    /* The circles on the timeline */
-    .timeline_container::after {
-    content: '';
-    position: absolute;
-    width: 25px;
-    height: 25px;
-    right: -17px;
-    background-color: white ;
-    border: 4px solid #FF9F55;
-    top: 15px;
-    border-radius: 50%;
-    z-index: 1;
-    }
+.timeline .right {
+  left: 50%;
+}
 
-    /* Place the container to the left */
-    .timeline .left {
-    left: 0;
-    }
+.timeline .left::before,
+.timeline .right::before {
+  position: absolute;
+  top: 22px;
+  z-index: 1;
+  width: 0;
+  height: 0;
+  border: medium solid #26364b;
+  content: "";
+}
 
-    /* Place the container to the right */
-    .timeline .right {
-    left: 50%;
-    }
+.timeline .left::before {
+  right: 30px;
+  border-width: 10px 0 10px 10px;
+  border-color: transparent transparent
+    transparent #26364b;
+}
 
-    /* Add arrows to the left container (pointing right) */
-    .timeline .left::before {
-    content: " ";
-    height: 0;
-    position: absolute;
-    top: 22px;
-    width: 0;
-    z-index: 1;
-    right: 30px;
-    border: medium solid #26364b;
-    border-width: 10px 0 10px 10px;
-    border-color: transparent transparent transparent #26364b;
-    }
+.timeline .right::before {
+  left: 30px;
+  border-width: 10px 10px 10px 0;
+  border-color: transparent #26364b
+    transparent transparent;
+}
 
-    /* Add arrows to the right container (pointing left) */
-    .timeline .right::before {
-    content: " ";
-    height: 0;
-    position: absolute;
-    top: 22px;
-    width: 0;
-    z-index: 1;
-    left: 30px;
-    border: medium solid #26364b;
+.timeline .right::after {
+  left: -16px;
+}
+
+.timeline_content {
+  position: relative;
+  padding: 20px 30px;
+  border-radius: 6px;
+  background-color: #26364b;
+}
+
+.timeline_content h2 {
+  color: white;
+}
+
+@media (max-width: 600px) {
+  .timeline::after {
+    left: 31px;
+  }
+
+  .timeline_container {
+    width: 100%;
+    padding-right: 25px;
+    padding-left: 70px;
+  }
+
+  .timeline .left::before,
+  .timeline .right::before {
+    left: 60px;
+    right: auto;
+    border: medium solid white;
     border-width: 10px 10px 10px 0;
-    border-color: transparent #26364b transparent transparent;
-    }
+    border-color: transparent white
+      transparent transparent;
+  }
 
-    /* Fix the circle for containers on the right side */
-    .timeline .right::after {
-    left: -16px;
-    }
+  .timeline .left::after,
+  .timeline .right::after {
+    left: 15px;
+  }
 
-    /* The actual content */
-    .timeline_content {
-    padding: 20px 30px;
-    background-color: #26364b;
-    position: relative;
-    border-radius: 6px;
-    }
+  .timeline .right {
+    left: 0;
+  }
+}
 
-    .timeline_content h2 {
-    color: white;
-    }
+@media (max-width: 980px) {
+  .desktop-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
 
-    /* Media queries - Responsive timeline on screens less than 600px wide */
-    @media screen and (max-width: 600px) {
-    /* Place the timelime to the left */
-    .timeline::after {
-        left: 31px;
-    }
+  .about-window {
+    height: auto;
+    min-height: 0;
+  }
 
-    /* Full-width containers */
-    .timeline_container {
-        width: 100%;
-        padding-left: 70px;
-        padding-right: 25px;
-    }
-
-    /* Make sure that all arrows are pointing leftwards */
-    .timeline_container::before {
-        left: 60px;
-        border: medium solid white;
-        border-width: 10px 10px 10px 0;
-        border-color: transparent white transparent transparent;
-    }
-
-    /* Make sure all circles are at the same spot */
-    .timeline .left::after, .timeline .right::after {
-        left: 15px;
-    }
-
-    /* Make all right containers behave like the left ones */
-    .timeline .right {
-        left: 0%;
-    }
-    }
-
-  /* ===== TIMELINE ===== */
+  .about-content {
+    overflow: visible;
+  }
+}
 
 @media (max-width: 760px) {
   body {
@@ -982,8 +1047,7 @@ table {
   }
 
   .page-content {
-    grid-template-columns: minmax(0, 1fr) 220px;
-    gap: 18px;
+    grid-template-columns: minmax(0, 1fr);
     padding: 22px;
   }
 
@@ -1073,10 +1137,6 @@ table {
     margin-top: 6px;
   }
 
-  .sidebar {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
   .site-footer {
     flex-direction: column;
     padding: 14px 17px;
@@ -1101,10 +1161,6 @@ table {
 }
 
 @media (max-width: 380px) {
-  .sidebar {
-    grid-template-columns: 1fr;
-  }
-
   .article-card {
     gap: 10px;
     padding: 11px;

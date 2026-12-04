@@ -54,7 +54,7 @@ function createTickerGroup(articles, linked) {
     if (linked) {
       item.href = `article.html?post=${encodeURIComponent(article.slug)}`;
     }
-    item.textContent = `${formatDate(article.date)} — ${article.title}`;
+    item.textContent = `${formatDate(article.date)} · ${article.title}`;
     group.append(item);
   });
 
@@ -152,7 +152,7 @@ async function renderArticlePage(articles) {
 
   if (!article) {
     title.textContent = "Nie znaleziono wpisu";
-    document.title = "Nie znaleziono wpisu — Pischinger";
+    document.title = "Nie znaleziono wpisu · Pischinger";
     content.replaceChildren(makeMessage("Nie znaleziono tego wpisu. Sprawdź adres albo wróć do listy artykułów.", "error-message"));
     return;
   }
@@ -160,7 +160,7 @@ async function renderArticlePage(articles) {
   title.textContent = article.title;
   date.textContent = formatDate(article.date);
   date.dateTime = article.date;
-  document.title = `${article.title} — Pischinger`;
+  document.title = `${article.title} · Pischinger`;
 
   const markup = await fetchText(article.file);
   const parsed = new DOMParser().parseFromString(markup, "text/html");

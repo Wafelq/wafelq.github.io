@@ -1,9 +1,9 @@
 [ {
     "slug": "daily_gierki",
-    "title": "Daily gierki - czyli codzienna dawka gówna",
+    "title": "Daily gierki - czyli codzienna dawka autyzmu",
     "date": "2026-11-30",
     "file": "articles/daily_gierki.html",
-    "image": "https://static.wikia.nocookie.net/polscy-youtuberzy-eleven/images/0/01/GrafIkona.jpg/revision/latest?cb=20250223175126&path-prefix=pl",
+    "image": "https://yt3.googleusercontent.com/ytc/AIdro_nqf_CgCgUp539bavNp0cxu9wTbLxtyNxAqCbpw-wfyb2I=s500-c-k-c0x00ffffff-no-rj",
     "imageAlt": "Logo kanału Graf"
   },
   {
@@ -13,14 +13,6 @@
     "file": "articles/polishcore.html",
     "image": "https://pliki.portalspozywczy.pl/i/02/95/74/029574_r0_940.jpg",
     "imageAlt": "Logo Zabki do 2014 r."
-  },
-  {
-    "slug": "mniejsze_zlo",
-    "title": "Mniejsze zło - nie istnieje.",
-    "date": "2026-10-27",
-    "file": "articles/mniejsze_zlo.html",
-    "image": "https://static.wikia.nocookie.net/witcher_gamepedia/images/5/51/Komiks_Mniejsze_zlo_okladka.jpg/",
-    "imageAlt": "Okładka ,,Komiksu'' nr. 10/1993"
   },
   {
     "slug": "retro",
@@ -63,3 +55,4 @@
     "imageAlt": "ja w muzeum xd"
   }
 ]
+

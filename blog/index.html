@@ -4,60 +4,33 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#1676d2">
-    <title>✿ Blog Osobisty</title>
+    <title>Blog Osobisty</title>
+    <link rel="icon" type="image/x-icon" href="./img/icon.ico">
     <link rel="stylesheet" href="style.css">
     <script src="app.js" defer></script>
 </head>
 <body>
-    <div class="site-window">
-        <header class="window-titlebar">
-            <span class="window-icon" aria-hidden="true">✿</span>
-            <span>blog.exe</span>
-            <span class="window-controls" aria-hidden="true"><span>_</span><span>⛶</span><span>×</span></span>
-        </header>
-
-        <div class="masthead">
-            <a class="site-name" href="index.html">Wafelq<span>.pl</span></a>
-            <p>I write about interesting stuff so that I can become a journalist one day!</p>
-        </div>
-
-        <nav class="toolbar" aria-label="Nawigacja główna">
-            <a class="nav-button is-active" href="index.html" aria-current="page"><span aria-hidden="true">⌂</span> Start</a>
-            <a class="nav-button" href="#articles"><span aria-hidden="true">▤</span> Artykuły</a>
-            <a class="nav-button" href="#about"><span aria-hidden="true">★</span> O autorze</a>
-            <a class="nav-button" href="https://wafelq.github.io/test-min.html"><span aria-hidden="true">⛶</span> Miniaturki</a>
-        </nav>
-
-        <div class="ticker" aria-label="Najnowsze artykuły">
-            
-            <div class="ticker-window">
-                <div class="ticker-track" id="ticker-track">
-                    <div class="ticker-group">WITAJ NA MOJEJ STRONIE <span aria-hidden="true">✦</span> Nowe wpisy już tutaj!</div>
-                    <div class="ticker-group" aria-hidden="true">WITAJ NA MOJEJ STRONIE <span aria-hidden="true">✦</span> Nowe wpisy już tutaj!</div>
-                </div>
-            </div>
-        </div>
-
-        <main class="page-content">
-            <section class="article-column" id="articles" aria-labelledby="articles-heading">
-                <div class="section-heading">
-                    <div>
-                        <p class="eyebrow">Z ARCHIWUM</p>
-                        <h1 id="articles-heading">Ostatnie wpisy</h1>
+    <div class="desktop-layout">
+        <aside class="about-window site-window" id="about">
+            <header class="window-titlebar">
+                <span class="window-icon" aria-hidden="true">✿</span>
+                <span>about.exe</span>
+                <span class="window-controls" aria-hidden="true"><span>_</span><span>⛶</span><span>×</span></span>
+            </header>
+            <div class="about-content">
+                <section class="side-panel about-panel">
+                    <div class="about-placeholder"></div>
+                    <div class="about-panel-content">
+                        <h2><span aria-hidden="true">★</span> O mnie</h2>
+                        <div class="about-profile">
+                            <div class="avatar" aria-hidden="true"></div>
+                            <div>
+                                <h3>Wafelq</h3>
+                                <p>yours trully</p>
+                            </div>
+                        </div>
+                        <p>Hello!! To mój mały zakętek internetu, dziele się tutaj swoimi myślami, doświadczeniami i innymi głupotami. Ta strona trzyma się dosłownie na trytytkach i play-doh, w3schools i stackoverflow glued together więc ogłaszam ze jest <b>PUBLIC DOMAIN.</b> Używajcie zasobów dowolnie.</p>
                     </div>
-                    <span class="heading-sticker" aria-hidden="true">★</span>
-                </div>
-                <!-- ★>> -->
-                <div class="article-list" id="article-list" aria-live="polite">
-                    <p class="loading-message">Ładowanie wpisów…</p>
-                </div>
-            </section>
-
-            <aside class="sidebar" id="about">
-                <section class="side-panel">
-                    <h2><span aria-hidden="true">★</span> O mnie</h2>
-                    <div class="avatar" aria-hidden="true"></div><h4 style="margin: auto;">Wafelq</h4><p>yours trully</p><br>
-                    <p>Hello!! To mój mały zakętek internetu, dziele się tutaj swoimi myślami, doświadczeniami i innymi głupotami. Ta strona trzyma się dosłownie na trytytkach i play-doh, w3schools i stackoverflow glued together więc ogłaszam ze jest <b>PUBLIC DOMAIN.</b> Używajcie zasobów dowolnie.</p>
                 </section>
                 <section class="side-panel">
                     <h2><span aria-hidden="true">ඞ</span> Tablica</h2>
@@ -70,14 +43,58 @@
                     </ul>
                     <div class="sidebar-badge" aria-label="retro strona hell yea">★ jeszcze coś tutaj dodam ★</div>
                 </section>
-            </aside>
-        </main>
+            </div>
+        </aside>
 
-        <footer class="site-footer">
-            <span>© Wafelq 2026</span>
-            <span>Zrobione z playdoh i trytytek™️</span>
-        </footer>
-        <div class="taskbar" aria-hidden="true"><span class="start-button"><a style="text-decoration: none; color: white;" href="https://x.com/home"><span>✿</span> start</span></a><span class="taskbar-time">∞</span></div>
+        <div class="site-window main-window">
+            <header class="window-titlebar">
+                <span class="window-icon" aria-hidden="true">✿</span>
+                <span>blog.exe</span>
+                <span class="window-controls" aria-hidden="true"><span>_</span><span>⛶</span><span>×</span></span>
+            </header>
+
+            <div class="masthead">
+                <a class="site-name" href="index.html">Wafelq<span>.pl</span></a>
+                <p>I write about interesting stuff so that I can become a journalist one day!</p>
+            </div>
+
+            <div class="ticker" aria-label="Najnowsze artykuły">
+                <div class="ticker-window">
+                    <div class="ticker-track" id="ticker-track">
+                        <div class="ticker-group">WITAJ NA MOJEJ STRONIE <span aria-hidden="true">✦</span> Nowe wpisy już tutaj!</div>
+                        <div class="ticker-group" aria-hidden="true">WITAJ NA MOJEJ STRONIE <span aria-hidden="true">✦</span> Nowe wpisy już tutaj!</div>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="toolbar" aria-label="Nawigacja główna">
+                <a class="nav-button is-active" href="index.html" aria-current="page"><span aria-hidden="true">⌂</span> Start</a>
+                <a class="nav-button" href="#articles"><span aria-hidden="true">▤</span> Artykuły</a>
+                <a class="nav-button" href="#about"><span aria-hidden="true">★</span> O autorze</a>
+                <a class="nav-button" href="https://wafelq.github.io/test-min.html"><span aria-hidden="true">⛶</span> Miniaturki</a>
+            </nav>
+
+            <main class="page-content">
+                <section class="article-column" id="articles" aria-labelledby="articles-heading">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">Z ARCHIWUM</p>
+                            <h1 id="articles-heading">Ostatnie wpisy</h1>
+                        </div>
+                        <span class="heading-sticker" aria-hidden="true">★</span>
+                    </div>
+                    <div class="article-list" id="article-list" aria-live="polite">
+                        <p class="loading-message">Ładowanie wpisów…</p>
+                    </div>
+                </section>
+            </main>
+
+            <footer class="site-footer">
+                <span>© Wafelq 2026</span>
+                <span>Zrobione z playdoh i trytytek™️</span>
+            </footer>
+            <div class="taskbar" aria-hidden="true"><a class="start-button start-link" href="https://x.com/home"><span>✿</span> start</a><span class="taskbar-time">∞</span></div>
+        </div>
     </div>
 </body>
 </html>
