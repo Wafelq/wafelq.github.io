@@ -26,6 +26,11 @@
     #026afe 90%,
     #0043cf 100%
   );
+  --xp-gradient-darker-blue: linear-gradient(
+    #133875 0%, 
+    #08204d 20%, 
+    #041638 30%, 
+    #0d2b61 );
 }
 
 * {
@@ -146,7 +151,7 @@ a:focus-visible {
 
 .masthead {
   position: relative;
-  min-height: 188px;
+  /* min-height: 188px; */
   padding: 34px 42px;
   overflow: hidden;
   color: white;
@@ -167,7 +172,7 @@ a:focus-visible {
   font-family: "IntegralCF", Tahoma, sans-serif;
   font-size: clamp(37px, 7vw, 68px);
   line-height: 1;
-  letter-spacing: -0.055em;
+  /* letter-spacing: -0.055em; */
   text-decoration: none;
   text-shadow: 0 3px 0 rgba(0, 42, 96, 0.25), 0 5px 16px rgba(0, 31, 81, 0.32);
 }
@@ -178,7 +183,7 @@ a:focus-visible {
 
 .masthead p {
   max-width: 570px;
-  margin: 14px 0 0;
+  margin: 1px 0 0;
   color: #f1f8ff;
   font-size: 15px;
   line-height: 1.5;
@@ -248,7 +253,7 @@ a:focus-visible {
   align-items: stretch;
   min-height: 37px;
   color: #eff9ff;
-  background: linear-gradient(#133875, #08204d 48%, #041638 50%, #0d2b61);
+  background: var(--xp-gradient-darker-blue);
   /* background: var(--xp-background-blue); */
 }
 
@@ -470,16 +475,28 @@ a:focus-visible {
 }
 
 .side-panel {
-  padding: 15px;
+  /* padding: 15px; */
   border: 1px solid #b7cfe2;
   border-radius: 5px;
   background: linear-gradient(145deg, #edf7ff, #e1eff9);
   box-shadow: inset 0 1px white;
 }
 
+.side-panel img {
+  width: 100%;
+}
+
 .about-panel {
   margin-inline: 0px;
   padding: 0;
+}
+
+about-profile a {
+  text-decoration: none;
+}
+
+about-profile a:hover {
+  text-decoration: underline;
 }
 
 .about-placeholder {
@@ -1029,6 +1046,8 @@ table {
 @media (max-width: 980px) {
   .desktop-layout {
     grid-template-columns: minmax(0, 1fr);
+    display:flex;
+    flex-direction: column-reverse;
   }
 
   .about-window {
@@ -1042,6 +1061,11 @@ table {
 }
 
 @media (max-width: 760px) {
+  /* #about {
+  display: none;
+} */
+ 
+
   body {
     padding: 14px 10px;
   }
@@ -1067,6 +1091,11 @@ table {
 
   .masthead-sticker {
     right: 18px;
+  }
+
+  .side-panel img {
+  width: 49%;
+  display:inline-block;
   }
 }
 
